@@ -1,6 +1,7 @@
 // src/config/auth.config.ts
 import { registerAs } from '@nestjs/config';
 
+// eslint-disable-next-line @typescript-eslint/no-unsafe-call
 export default registerAs('auth', () => ({
   jwt: {
     secret: process.env.JWT_SECRET as string,
@@ -12,6 +13,7 @@ export default registerAs('auth', () => ({
   },
   security: {
     maxLoginAttempts: parseInt(process.env.MAX_LOGIN_ATTEMPTS as string) || 5,
-    loginAttemptResetMinutes: parseInt(process.env.LOGIN_ATTEMPT_RESET_MINUTES as string) || 15,
+    loginAttemptResetMinutes:
+      parseInt(process.env.LOGIN_ATTEMPT_RESET_MINUTES as string) || 15,
   },
 }));
