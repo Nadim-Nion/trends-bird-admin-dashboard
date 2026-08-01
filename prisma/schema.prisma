@@ -14,16 +14,94 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum UserType {
-  ADMIN
-  BUYER
-  SELLER
+// enum UserRole {
+//   ADMIN
+//   USER
+//   MODERATOR
+// }
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+  DELETED
 }
 
 model User {
-  id       String   @id @default(uuid())
-  email    String   @unique
-  password String
+  id       String     @id @default(uuid())
   name     String
-  type     UserType @default(BUYER)
+  email    String     @unique
+  password String
+  phone    String
+  gender   String
+  avatar   String?
+  roleId   String
+  status   UserStatus @default(ACTIVE)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  role Role @relation(fields: [roleId], references: [id])
+
+  @@unique([email, phone, roleId])
+}
+
+enum RoleStatus {
+  ACTIVE
+  INACTIVE
+}
+
+model Role {
+  id          String     @id @default(uuid())
+  name        String     @unique
+  description String?
+  status      RoleStatus @default(ACTIVE)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  //  permissions RolePermission[]
+  user            User[]
+  rolePermissions RolePermission[]
+
+  @@index([status])
+}
+
+model PermissionGroup {
+  id String @id @default(uuid())
+
+  name        String  @unique
+  description String?
+
+  permissions Permission[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Permission {
+  id String @id @default(uuid())
+
+  name        String  @unique
+  description String?
+
+  groupId String
+  group   PermissionGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  // roles       RolePermission[]
+
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  rolePermissions RolePermission[]
+}
+
+model RolePermission {
+  id String @id @default(uuid())
+
+  roleId String
+  role   Role   @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  permissionId String
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@unique([roleId, permissionId])
 }
