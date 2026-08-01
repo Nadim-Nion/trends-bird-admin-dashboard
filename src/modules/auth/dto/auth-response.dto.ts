@@ -1,7 +1,5 @@
-
-
 import { ApiProperty } from '@nestjs/swagger';
-import { UserResponseDto } from './user-response.dto';
+// import { UserResponseDto } from './user-response.dto';
 
 export class AuthResponseDto {
   @ApiProperty({
@@ -17,8 +15,7 @@ export class AuthResponseDto {
   refreshToken: string;
 
   @ApiProperty({
-    type: () => UserResponseDto,
     description: 'Authenticated user information',
   })
-  user: UserResponseDto;
+  user: any; // Replace 'any' with the actual UserResponseDto type when available
 }

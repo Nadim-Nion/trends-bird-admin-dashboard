@@ -88,9 +88,8 @@ export class AuthService {
     }
 
     // Check brute force
-    const maxAttempts = this.configService.get<number>(
-      'auth.security.maxLoginAttempts',
-    );
+    const maxAttempts =
+      this.configService.get<number>('auth.security.maxLoginAttempts') ?? 5;
     if (user.loginAttempts >= maxAttempts) {
       throw new UnauthorizedException(
         'Too many login attempts. Account temporarily locked.',
