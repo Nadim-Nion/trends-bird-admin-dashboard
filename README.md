@@ -1,3 +1,16 @@
+# Trends Bird Backend (E-commerce Admin Dashboard)
+
+---
+
+## Project Resources:
+
+- Authentication: Completed
+- User: Completed
+- Others: Not Attempted
+- Frontend: Not Attempted
+
+---
+
 <p align="center">
   <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
 </p>
